@@ -5,9 +5,9 @@ import { socials } from '~/data/socials'
 import { stack } from '~/data/stack'
 
 useSeoMeta({
-  title: 'Bento Grid | Personal Portfolio',
+  title: 'AS | Bento Portfolio',
   description: 'Portfolio of Andrea Salvalaggio, Web & Frontend Developer: polished interfaces and responsive frontends.',
-  ogTitle: 'Bento Grid | Personal Portfolio',
+  ogTitle: 'AS | Bento Portfolio',
   ogDescription: 'Polished interfaces and responsive frontends.',
   ogType: 'website',
 })
