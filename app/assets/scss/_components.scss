@@ -245,6 +245,21 @@
     }
 }
 
+// Language codes in the language card: the active one is in full text color, the others faded.
+.lang-option {
+    color: $color-text-subtle;
+    text-transform: uppercase;
+    transition: color $transition-normal;
+
+    &:hover {
+        color: $color-text-muted;
+    }
+
+    &[aria-pressed='true'] {
+        color: $color-text;
+    }
+}
+
 .status-card::after {
     position: absolute;
     inset: 0;
