@@ -1,8 +1,9 @@
 type Theme = 'dark' | 'light'
 
-export function useTheme() {
-    const cookie = useCookie<Theme>('theme', { default: () => 'dark', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
-    const theme = useState<Theme>('theme', () => cookie.value === 'light' ? 'light' : 'dark')
+// The first call sets the initial theme: the visitor's saved choice when `remember` is true, otherwise `initial`.
+export function useTheme(initial: Theme = 'dark', remember = true) {
+    const cookie = useCookie<Theme | undefined>('theme', { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+    const theme = useState<Theme>('theme', () => remember && (cookie.value === 'light' || cookie.value === 'dark') ? cookie.value : initial)
 
     useHead({
         htmlAttrs: { 'data-theme': theme },

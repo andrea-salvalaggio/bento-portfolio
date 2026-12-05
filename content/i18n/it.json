@@ -1,0 +1,52 @@
+{
+    "name": "Italiano",
+    "seo": {
+        "title": "AS | Bento Portfolio",
+        "description": "Portfolio di Andrea Salvalaggio, Web & Frontend Developer: interfacce curate e frontend responsive.",
+        "ogDescription": "Interfacce curate e frontend responsive."
+    },
+    "profile": {
+        "role": "Web & Frontend Developer",
+        "introduction": "Progetto interfacce chiare e le trasformo in esperienze frontend solide e responsive, curate fin nei dettagli.",
+        "location": "Padova, Italia",
+        "availability": "Disponibile per nuovi progetti e collaborazioni"
+    },
+    "about": "Unisco pensiero visivo e sviluppo frontend per creare prodotti digitali semplici da usare e piacevoli da esplorare.",
+    "portfolio": {
+        "label": "Portfolio",
+        "title": "Scopri il mio portfolio principale"
+    },
+    "projects": {
+        "discord": {
+            "description": "Landing page ispirata a Discord.",
+            "imageAlt": "Landing page di Discord su un laptop, su sfondo blu"
+        },
+        "whatsapp": {
+            "description": "Interfaccia di chat ispirata a WhatsApp Web.",
+            "imageAlt": "Interfaccia di chat ispirata a WhatsApp Web su un tablet, su sfondo verde"
+        },
+        "deliveboo": {
+            "description": "Web app di consegna cibo realizzata con Laravel.",
+            "imageAlt": "Logo di Deliveboo su sfondo arancione con cibo sfocato"
+        }
+    },
+    "labels": {
+        "greeting": "Ciao, sono {name}",
+        "portraitAlt": "Ritratto di {name}",
+        "aboutTitle": "Chi sono",
+        "contactTitle": "Hai un progetto in mente?",
+        "copyEmail": "Copia email",
+        "emailCopied": "Email copiata",
+        "copyFailed": "Copia non riuscita",
+        "stackTitle": "Il mio stack",
+        "stackAriaLabel": "Tecnologie e strumenti",
+        "availabilityTitle": "Disponibilità",
+        "availabilityFallback": "Disponibilità da aggiornare",
+        "mapLinkLabel": "Apri {location} in Apple Maps",
+        "projectLinkLabel": "Apri {title}",
+        "socialAriaLabel": "Profili social",
+        "themeAriaLabel": "Tema scuro",
+        "languageAriaLabel": "Lingua",
+        "opensInNewTab": "(si apre in una nuova scheda)"
+    }
+}

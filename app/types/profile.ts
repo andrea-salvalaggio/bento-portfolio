@@ -1,22 +1,5 @@
-export interface PortfolioProfile {
-    name: string
-    role: string
-    introduction: string
-    email: string
-    location?: string
-    locationUrl?: string
-    availability?: string
-    profileImage?: string
-}
+import type { I18nCollectionItem, SiteCollectionItem } from '@nuxt/content'
 
-export interface SocialLink {
-    label: string
-    url: string
-    icon: 'github' | 'linkedin' | 'instagram' | 'mail'
-}
-
-export interface StackItem {
-    name: string
-    path: string
-    hex: string
-}
+export type PortfolioProfile = SiteCollectionItem['profile'] & I18nCollectionItem['profile']
+export type SocialLink = SiteCollectionItem['socials'][number]
+export type StackItem = NonNullable<SiteCollectionItem['stackIcons']>[number]

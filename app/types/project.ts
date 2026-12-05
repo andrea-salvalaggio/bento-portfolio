@@ -1,12 +1,3 @@
-export interface PortfolioProject {
-    id: string
-    slug: string
-    title: string
-    description: string
-    image?: string
-    imageAlt?: string
-    tags: string[]
-    projectUrl?: string
-    repositoryUrl?: string
-    featured?: boolean
-}
+import type { I18nCollectionItem, ProjectsCollectionItem } from '@nuxt/content'
+
+export type PortfolioProject = ProjectsCollectionItem & NonNullable<I18nCollectionItem['projects']>[string]
