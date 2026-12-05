@@ -1,42 +1,42 @@
 @use 'variables' as *;
 
 :root {
-  color-scheme: dark;
+    color-scheme: dark;
 
-  --color-page: #101010;
-  --color-card: #1a1a1a;
-  --color-card-hover: #232323;
-  --color-text: #ececec;
-  --color-text-muted: #8a8a8a;
-  --color-text-subtle: #6b6b6b;
-  --color-border: rgb(255 255 255 / 7%);
-  --color-border-strong: rgb(255 255 255 / 16%);
-  --color-accent: #f2d9a6;
-  --color-stack-tile: #0d0d0d;
-  --color-glow-fill: rgb(255 255 255 / 5%);
-  --color-glow-edge: rgb(255 255 255 / 45%);
+    --color-page: #101010;
+    --color-card: #1a1a1a;
+    --color-card-hover: #232323;
+    --color-text: #ececec;
+    --color-text-muted: #8a8a8a;
+    --color-text-subtle: #6b6b6b;
+    --color-border: rgb(255 255 255 / 7%);
+    --color-border-strong: rgb(255 255 255 / 16%);
+    --color-accent: #f2d9a6;
+    --color-stack-tile: #0d0d0d;
+    --color-glow-fill: rgb(255 255 255 / 5%);
+    --color-glow-edge: rgb(255 255 255 / 45%);
 
-  --font-sans: #{$font-sans};
-  --radius-card: #{$radius-card};
-  --space-grid: #{$space-grid};
-  --layout-max-width: #{$layout-max-width};
-  --transition-fast: #{$transition-fast};
-  --transition-normal: #{$transition-normal};
+    --font-sans: #{$font-sans};
+    --radius-card: #{$radius-card};
+    --space-grid: #{$space-grid};
+    --layout-max-width: #{$layout-max-width};
+    --transition-fast: #{$transition-fast};
+    --transition-normal: #{$transition-normal};
 }
 
 :root[data-theme='light'] {
-  color-scheme: light;
+    color-scheme: light;
 
-  --color-page: #eceae6;
-  --color-card: #ffffff;
-  --color-card-hover: #f0efeb;
-  --color-text: #1a1a1a;
-  --color-text-muted: #6f6f6a;
-  --color-text-subtle: #8f8f89;
-  --color-border: rgb(0 0 0 / 7%);
-  --color-border-strong: rgb(0 0 0 / 16%);
-  --color-accent: #b9791a;
-  --color-stack-tile: #f3f1ec;
-  --color-glow-fill: rgb(0 0 0 / 4%);
-  --color-glow-edge: rgb(0 0 0 / 30%);
+    --color-page: #eceae6;
+    --color-card: #ffffff;
+    --color-card-hover: #f0efeb;
+    --color-text: #1a1a1a;
+    --color-text-muted: #6f6f6a;
+    --color-text-subtle: #8f8f89;
+    --color-border: rgb(0 0 0 / 7%);
+    --color-border-strong: rgb(0 0 0 / 16%);
+    --color-accent: #b9791a;
+    --color-stack-tile: #f3f1ec;
+    --color-glow-fill: rgb(0 0 0 / 4%);
+    --color-glow-edge: rgb(0 0 0 / 30%);
 }

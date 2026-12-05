@@ -4,51 +4,51 @@
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html {
-  background: $color-page;
-  font-family: $font-sans;
+    background: $color-page;
+    font-family: $font-sans;
 }
 
 body {
-  min-width: 320px;
-  margin: 0;
-  background: $color-page;
-  color: $color-text;
-  font-family: $font-sans;
+    min-width: 320px;
+    margin: 0;
+    background: $color-page;
+    color: $color-text;
+    font-family: $font-sans;
 }
 
 button,
 input {
-  font: inherit;
+    font: inherit;
 }
 
 button {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 img {
-  display: block;
-  max-width: 100%;
+    display: block;
+    max-width: 100%;
 }
 
 a {
-  color: inherit;
+    color: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid $color-accent;
-  outline-offset: 3px;
+    outline: 2px solid $color-accent;
+    outline-offset: 3px;
 }
 
 @include reduced-motion {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }

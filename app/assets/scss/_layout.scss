@@ -2,167 +2,167 @@
 @use 'variables' as *;
 
 .portfolio-page {
-    --page-pad: clamp(0.75rem, 3vw, 3rem);
+        --page-pad: clamp(0.75rem, 3vw, 3rem);
 
-    display: grid;
-    min-height: 100dvh;
-    padding: var(--page-pad);
-    place-items: center;
+        display: grid;
+        min-height: 100dvh;
+        padding: var(--page-pad);
+        place-items: center;
 }
 
 .portfolio-frame {
-    width: min(100%, $layout-max-width);
-    min-height: 44rem;
+        width: min(100%, $layout-max-width);
+        min-height: 44rem;
 }
 
 .bento-grid {
-    width: 100%;
-    height: 100%;
-    display: grid;
-    grid-template-columns: repeat(15, minmax(0, 1fr));
-    grid-template-rows: repeat(6, minmax(0, 1fr)) repeat(3, minmax(0, 0.7fr));
-    grid-template-areas:
-        'intro intro intro intro intro intro projectA projectA projectA projectB projectB projectB social social social'
-        'intro intro intro intro intro intro projectA projectA projectA projectB projectB projectB social social social'
-        'intro intro intro intro intro intro projectA projectA projectA projectB projectB projectB social social social'
-        'profile profile profile about about about about about projectC projectC projectC projectC portfolio portfolio portfolio'
-        'profile profile profile about about about about about projectC projectC projectC projectC portfolio portfolio portfolio'
-        'profile profile profile about about about about about projectC projectC projectC projectC portfolio portfolio portfolio'
-        'status status status status stack stack stack stack stack theme theme theme contact contact contact'
-        'status status status status stack stack stack stack stack theme theme theme contact contact contact'
-        'status status status status stack stack stack stack stack theme theme theme contact contact contact';
-    gap: $space-grid;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(15, minmax(0, 1fr));
+        grid-template-rows: repeat(6, minmax(0, 1fr)) repeat(3, minmax(0, 0.7fr));
+        grid-template-areas:
+                'intro intro intro intro intro intro projectA projectA projectA projectB projectB projectB social social social'
+                'intro intro intro intro intro intro projectA projectA projectA projectB projectB projectB social social social'
+                'intro intro intro intro intro intro projectA projectA projectA projectB projectB projectB social social social'
+                'profile profile profile about about about about about projectC projectC projectC projectC portfolio portfolio portfolio'
+                'profile profile profile about about about about about projectC projectC projectC projectC portfolio portfolio portfolio'
+                'profile profile profile about about about about about projectC projectC projectC projectC portfolio portfolio portfolio'
+                'status status status status stack stack stack stack stack theme theme theme contact contact contact'
+                'status status status status stack stack stack stack stack theme theme theme contact contact contact'
+                'status status status status stack stack stack stack stack theme theme theme contact contact contact';
+        gap: $space-grid;
 }
 
 .area-intro {
-    grid-area: intro;
+        grid-area: intro;
 }
 
 .area-project-a {
-    grid-area: projectA;
+        grid-area: projectA;
 }
 
 .area-project-b {
-    grid-area: projectB;
+        grid-area: projectB;
 }
 
 .area-social {
-    grid-area: social;
+        grid-area: social;
 }
 
 .area-profile {
-    grid-area: profile;
+        grid-area: profile;
 }
 
 .area-about {
-    grid-area: about;
+        grid-area: about;
 }
 
 .area-project-c {
-    grid-area: projectC;
+        grid-area: projectC;
 }
 
 .area-portfolio {
-    grid-area: portfolio;
+        grid-area: portfolio;
 }
 
 .area-status {
-    grid-area: status;
+        grid-area: status;
 }
 
 .area-stack {
-    grid-area: stack;
+        grid-area: stack;
 }
 
 .area-theme {
-    grid-area: theme;
+        grid-area: theme;
 }
 
 .area-contact {
-    grid-area: contact;
+        grid-area: contact;
 }
 
 @include tablet-down {
-    .portfolio-frame {
-        height: auto;
-        min-height: 0;
-    }
+        .portfolio-frame {
+                height: auto;
+                min-height: 0;
+        }
 
-    .bento-grid {
-        height: auto;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        grid-template-rows: none;
-        grid-auto-rows: auto;
-        grid-template-areas:
-            'intro intro intro intro intro intro'
-            'projectA projectA projectA projectB projectB projectB'
-            'profile profile about about about about'
-            'projectC projectC projectC portfolio portfolio portfolio'
-            'status status status stack stack stack'
-            'social social theme theme contact contact';
-        gap: $space-grid-compact;
-    }
+        .bento-grid {
+                height: auto;
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                grid-template-rows: none;
+                grid-auto-rows: auto;
+                grid-template-areas:
+                        'intro intro intro intro intro intro'
+                        'projectA projectA projectA projectB projectB projectB'
+                        'profile profile about about about about'
+                        'projectC projectC projectC portfolio portfolio portfolio'
+                        'status status status stack stack stack'
+                        'social social theme theme contact contact';
+                gap: $space-grid-compact;
+        }
 
-    .bento-grid>.bento-card {
-        min-height: 11rem;
-    }
+        .bento-grid>.bento-card {
+                min-height: 11rem;
+        }
 
-    .area-project-a,
-    .area-project-b,
-    .area-project-c {
-        aspect-ratio: 4 / 3;
-    }
+        .area-project-a,
+        .area-project-b,
+        .area-project-c {
+                aspect-ratio: 4 / 3;
+        }
 }
 
 @include mobile-down {
-    .portfolio-page {
-        padding: 1rem;
-        place-items: start center;
-    }
-
-    .bento-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-areas:
-            'intro intro'
-            'projectA projectB'
-            'about about'
-            'profile projectC'
-            'social social'
-            'portfolio portfolio'
-            'status status'
-            'stack stack'
-            'contact theme';
-    }
-
-    .bento-grid>.bento-card {
-        min-height: 9rem;
-    }
-
-    .area-project-a,
-    .area-project-b,
-    .area-project-c,
-    .area-profile {
-        aspect-ratio: 1;
-        min-height: 0;
-    }
-
-    .bento-grid>.area-status {
-        min-height: 16rem;
-    }
-
-    .bento-grid>.area-portfolio {
-        min-height: 12rem;
-
-        .project-link {
-            position: relative;
-            inset: auto;
-            min-height: 12rem;
-            padding-bottom: 1.5rem;
+        .portfolio-page {
+                padding: 1rem;
+                place-items: start center;
         }
-    }
 
-    .bento-grid>.area-stack {
-        min-height: 0;
-        height: auto;
-    }
+        .bento-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-areas:
+                        'intro intro'
+                        'projectA projectB'
+                        'about about'
+                        'profile projectC'
+                        'social social'
+                        'portfolio portfolio'
+                        'status status'
+                        'stack stack'
+                        'contact theme';
+        }
+
+        .bento-grid>.bento-card {
+                min-height: 9rem;
+        }
+
+        .area-project-a,
+        .area-project-b,
+        .area-project-c,
+        .area-profile {
+                aspect-ratio: 1;
+                min-height: 0;
+        }
+
+        .bento-grid>.area-status {
+                min-height: 16rem;
+        }
+
+        .bento-grid>.area-portfolio {
+                min-height: 12rem;
+
+                .project-link {
+                        position: relative;
+                        inset: auto;
+                        min-height: 12rem;
+                        padding-bottom: 1.5rem;
+                }
+        }
+
+        .bento-grid>.area-stack {
+                min-height: 0;
+                height: auto;
+        }
 }
