@@ -370,3 +370,15 @@
         scale: 0.985;
     }
 }
+
+// Words split by the language switch: each word slides up inside its own clipping box.
+.word-clip {
+    display: inline-block;
+    overflow: visible clip;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+}
+
+.word {
+    display: inline-block;
+}
