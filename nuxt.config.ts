@@ -1,10 +1,23 @@
+import { fileURLToPath } from 'node:url'
 import * as simpleIcons from 'simple-icons'
 
 export default defineNuxtConfig({
     srcDir: 'app/',
-    modules: ['@nuxtjs/tailwindcss', '@nuxt/content'],
+    // public/ stays at the project root, where Nuxt Studio reads and uploads media: Nuxt would otherwise look in app/public.
+    dir: { public: fileURLToPath(new URL('./public', import.meta.url)) },
+    modules: ['@nuxtjs/tailwindcss', '@nuxt/content', 'nuxt-studio'],
     content: {
         experimental: { sqliteConnector: 'native' },
+    },
+    // Visual editor at /_studio. In dev it saves to the local files; in production it commits to this repository.
+    // On Vercel the repository and branch are read from the deployment, so these values are only a fallback.
+    studio: {
+        repository: {
+            provider: 'github',
+            owner: 'andrea-salvalaggio',
+            repo: 'bento-portfolio',
+            branch: 'main',
+        },
     },
     hooks: {
         // Turn the simple-icons slugs in content/site.yml into icon data at build time, so the icon set is never shipped to the browser.
