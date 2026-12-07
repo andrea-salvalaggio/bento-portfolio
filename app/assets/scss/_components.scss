@@ -382,3 +382,36 @@
 .word {
     display: inline-block;
 }
+
+@property --reveal-r {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+    mask-image: radial-gradient(circle at var(--reveal-x) var(--reveal-y), #000 calc(var(--reveal-r) - 120px), transparent var(--reveal-r));
+}
+
+.theme-changing *:not(.theme-switch, .theme-switch__thumb) {
+    transition: none !important;
+}
+
+.theme-changing .theme-switch {
+    view-transition-name: theme-switch;
+}
+
+::view-transition-old(theme-switch) {
+    display: none;
+}
+
+::view-transition-group(theme-switch),
+::view-transition-new(theme-switch) {
+    animation: none;
+}
