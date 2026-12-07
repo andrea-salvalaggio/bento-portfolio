@@ -22,7 +22,7 @@ const baseName = (stem: string) => stem.split('/').pop()!
 const { translations, defaultLang, lang, t } = useLocale()
 translations.value = Object.fromEntries(i18n.map(file => [baseName(file.stem), file]))
 defaultLang.value = site.lang ?? 'en'
-if (!translations.value[defaultLang.value]) throw createError({ statusCode: 500, statusMessage: `Missing content/i18n/${defaultLang.value}.json`, fatal: true })
+if (!translations.value[defaultLang.value]) throw createError({ statusCode: 500, statusMessage: `Missing content/lang/${defaultLang.value}.json`, fatal: true })
 
 const cards: Record<typeof site.blocks[number]['type'], Component> = {
     intro: IntroCard, project: ProjectCard, social: SocialCard, profile: ProfileCard, about: AboutCard, portfolio: PortfolioCard,

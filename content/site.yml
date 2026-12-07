@@ -1,4 +1,4 @@
-# Default language: the name of a file in content/i18n (without .json).
+# Default language: the name of a file in content/lang (without .json).
 # All the texts that change with the language are in those files.
 lang: en
 

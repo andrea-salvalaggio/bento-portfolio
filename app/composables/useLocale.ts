@@ -1,6 +1,6 @@
 import type { I18nCollectionItem } from '@nuxt/content'
 
-// `translations` and `defaultLang` are set once by pages/index.vue from content/i18n and content/site.yml.
+// `translations` and `defaultLang` are set once by pages/index.vue from content/lang and content/site.yml.
 export function useLocale() {
     const translations = useState<Record<string, I18nCollectionItem>>('translations', () => ({}))
     const defaultLang = useState('defaultLang', () => 'en')

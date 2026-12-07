@@ -9,7 +9,7 @@ export default defineContentConfig({
             type: 'data',
             source: 'site.yml',
             schema: z.object({
-                // Default language: the name of a file in content/i18n.
+                // Default language: the name of a file in content/lang.
                 lang: z.string().default('en'),
                 theme: z.object({
                     // The toggle is shown only when a block of type "theme" is in the layout.
@@ -57,7 +57,7 @@ export default defineContentConfig({
         // One file per language, named with its code (en.json, it.json...). Holds every text that changes with the language.
         i18n: defineCollection({
             type: 'data',
-            source: 'i18n/*.json',
+            source: 'lang/*.json',
             schema: z.object({
                 // Shown in the language switcher.
                 name: z.string(),
