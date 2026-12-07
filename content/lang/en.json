@@ -46,7 +46,6 @@
         "projectLinkLabel": "Open {title}",
         "socialAriaLabel": "Social profiles",
         "themeAriaLabel": "Dark theme",
-        "languageAriaLabel": "Language",
-        "opensInNewTab": "(opens in a new tab)"
+        "languageAriaLabel": "Language"
     }
 }

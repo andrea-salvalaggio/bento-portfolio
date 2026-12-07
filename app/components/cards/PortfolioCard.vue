@@ -4,7 +4,6 @@
             <span class="block">
                 <CardLabel :text="label" />
                 <span class="block text-[clamp(1.2rem,9cqi,1.9rem)] leading-snug">{{ title }}</span>
-                <span class="sr-only"> {{ labels.opensInNewTab }}</span>
             </span>
             <span class="card-arrow self-end" aria-hidden="true"><ArrowUpRight :size="18" /></span>
         </a>
@@ -14,5 +13,4 @@
 <script setup lang="ts">
 import { ArrowUpRight } from 'lucide-vue-next'
 defineProps<{ label: string; title: string; url: string }>()
-const labels = useLabels()
 </script>

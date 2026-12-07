@@ -100,7 +100,6 @@ export default defineContentConfig({
                         socialAriaLabel: z.string(),
                         themeAriaLabel: z.string(),
                         languageAriaLabel: z.string(),
-                        opensInNewTab: z.string(),
                     }),
                 }),
         }),
