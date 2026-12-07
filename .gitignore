@@ -6,3 +6,6 @@ node_modules
 !.env.example
 dist
 portfolio_bento_grid.md
+
+# Nuxt Content local database
+.data

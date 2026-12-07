@@ -1,0 +1,51 @@
+# Default language: the name of a file in content/lang (without .json).
+# All the texts that change with the language are in those files.
+lang: en
+
+theme:
+    default: dark
+
+profile:
+    name: Andrea Salvalaggio
+    email: ciao@tuodominio.it
+    locationUrl: https://maps.apple.com/?q=Padova&ll=45.4064,11.8768
+    mapImageLight: /images/map-light.svg
+    mapImageDark: /images/map-dark.svg
+    avatarImage: /images/andrea-thumb.png
+    profileImage: /images/profile.jpg
+
+portfolio:
+    url: https://andreasalvalaggio.vercel.app/
+
+socials:
+    - label: GitHub
+      url: https://github.com/andrea-salvalaggio
+      icon: github
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/andrea-salvalaggio
+      icon: linkedin
+    - label: Instagram
+      url: https://www.instagram.com/andrea_salvalaggio
+      icon: instagram
+    - label: Email
+      url: mailto:andrea.salvalaggio95@gmail.it
+      icon: mail
+
+stack: [vuedotjs, nuxt, tailwindcss, typescript, sass, figma, git, github]
+
+# Each slot is a fixed position in the grid. Change "type" to put another card there,
+# or remove the line to leave the slot empty.
+blocks:
+    - { slot: intro, type: intro }
+    - { slot: project-a, type: project, project: discord }
+    - { slot: project-b, type: project, project: whatsapp }
+    - { slot: social, type: social }
+    - { slot: profile, type: profile }
+    - { slot: about, type: about }
+    - { slot: project-c, type: project, project: deliveboo }
+    - { slot: portfolio, type: portfolio }
+    - { slot: status, type: status }
+    - { slot: stack, type: stack }
+    - { slot: theme, type: theme }
+    - { slot: language, type: language }
+    - { slot: contact, type: contact }
