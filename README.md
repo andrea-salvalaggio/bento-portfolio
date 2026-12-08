@@ -56,6 +56,7 @@ You can edit these files by hand, or visually with Nuxt Studio.
 
 - **Local:** run `npm run dev` and use the Studio button at the bottom left of the page. Changes are saved straight to the files in `content/` and `public/`.
 - **Production:** open `/_studio` on your site and log in with GitHub. Every change you publish becomes a commit on the repository, and Vercel redeploys the site.
+- **Editor language:** set `NUXT_PUBLIC_STUDIO_LANG_DEFAULT_LOCALE` (for example `it`) to translate the Studio interface. The field labels come from `content.config.ts` and are written in Italian, since Studio has no per-language labels.
 
 ## Deploy on Vercel
 

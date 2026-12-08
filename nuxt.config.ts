@@ -18,6 +18,8 @@ export default defineNuxtConfig({
             repo: 'bento-portfolio',
             branch: 'main',
         },
+        // Read at build time: a custom name, so Nuxt's automatic NUXT_PUBLIC_STUDIO_I18N_* mapping does not apply.
+        i18n: { defaultLocale: process.env.NUXT_PUBLIC_STUDIO_LANG_DEFAULT_LOCALE || 'en' },
     },
     hooks: {
         // Turn the simple-icons slugs in content/site.yml into icon data at build time, so the icon set is never shipped to the browser.
