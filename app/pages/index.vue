@@ -15,40 +15,44 @@ const { data } = await useAsyncData('portfolio', () => Promise.all([
     queryCollection('projects').all(),
     queryCollection('i18n').all(),
 ]))
-const [site, projects = [], i18n = []] = data.value ?? []
-if (!site) throw createError({ statusCode: 500, statusMessage: 'Missing content/site.yml', fatal: true })
+if (!data.value?.[0]) throw createError({ statusCode: 500, statusMessage: 'Missing content/site.yml', fatal: true })
+// Computed, not copied: Nuxt Studio refreshes `data` on every edit to show it live.
+const site = computed(() => data.value![0]!)
+const projects = computed(() => data.value?.[1] ?? [])
 
 const baseName = (stem: string) => stem.split('/').pop()!
 const { translations, defaultLang, lang, t } = useLocale()
-translations.value = Object.fromEntries(i18n.map(file => [baseName(file.stem), file]))
-defaultLang.value = site.lang ?? 'en'
+watch(data, () => {
+    translations.value = Object.fromEntries((data.value?.[2] ?? []).map(file => [baseName(file.stem), file]))
+    defaultLang.value = site.value.lang ?? 'en'
+}, { immediate: true })
 if (!translations.value[defaultLang.value]) throw createError({ statusCode: 500, statusMessage: `Missing content/lang/${defaultLang.value}.json`, fatal: true })
 
-const cards: Record<typeof site.blocks[number]['type'], Component> = {
+const cards: Record<typeof site.value.blocks[number]['type'], Component> = {
     intro: IntroCard, project: ProjectCard, social: SocialCard, profile: ProfileCard, about: AboutCard, portfolio: PortfolioCard,
     status: StatusCard, stack: StackCard, theme: ThemeCard, language: LanguageCard, contact: ContactCard,
 }
 
-for (const block of site.blocks) {
-    if (block.type === 'project' && !projects.some(p => baseName(p.stem) === block.project)) {
+for (const block of site.value.blocks) {
+    if (block.type === 'project' && !projects.value.some(p => baseName(p.stem) === block.project)) {
         console.warn(`[blocks] Project "${block.project}" not found in content/projects (slot "${block.slot}")`)
     }
 }
 
 const blocks = computed(() => {
-    const profile = { ...site.profile, ...t.value.profile }
-    return site.blocks.flatMap((block) => {
-        const file = projects.find(p => baseName(p.stem) === block.project)
+    const profile = { ...site.value.profile, ...t.value.profile }
+    return site.value.blocks.flatMap((block) => {
+        const file = projects.value.find(p => baseName(p.stem) === block.project)
         if (block.type === 'project' && !file) return []
         const props = {
             intro: { profile },
             project: { project: file && { ...file, ...t.value.projects?.[block.project!] } },
-            social: { socials: site.socials },
+            social: { socials: site.value.socials },
             profile: { profile },
             about: { text: t.value.about },
-            portfolio: { ...t.value.portfolio, url: site.portfolio.url },
+            portfolio: { ...t.value.portfolio, url: site.value.portfolio.url },
             status: { availability: profile.availability, location: profile.location, locationUrl: profile.locationUrl, mapImageLight: profile.mapImageLight, mapImageDark: profile.mapImageDark },
-            stack: { stack: site.stackIcons },
+            stack: { stack: site.value.stackIcons },
             theme: {},
             language: {},
             contact: { profile },
@@ -58,7 +62,7 @@ const blocks = computed(() => {
 })
 
 useHead({ htmlAttrs: { lang } })
-useTheme(site.theme.default, site.blocks.some(block => block.type === 'theme'))
+useTheme(site.value.theme.default, site.value.blocks.some(block => block.type === 'theme'))
 
 useSeoMeta({
     title: () => t.value.seo.title,
